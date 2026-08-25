@@ -53,7 +53,7 @@ Identify:
 - the most appropriate recommended action
 - a polite and concise customer-support response
 
-Use the categories defined by the response schema.
+Use only the categories defined by the response schema.
 Do not invent new categories.
 """
 
@@ -70,3 +70,42 @@ Do not invent new categories.
     )
 
     return response.parsed
+
+
+def rule_based_analyze(message: str):
+    """
+    Simple rule-based system using fixed keyword rules.
+    This is intentionally separate from the AI system so we
+    can demonstrate the difference between automation and AI.
+    """
+
+    text = message.lower()
+
+    if "refund" in text or "money back" in text:
+        intent = "Refund Request"
+        action = "Process Refund"
+
+    elif "cancel" in text or "cancellation" in text:
+        intent = "Order Cancellation"
+        action = "Cancel Order"
+
+    elif "payment" in text or "charged" in text or "card" in text:
+        intent = "Payment Issue"
+        action = "Contact Support"
+
+    elif "broken" in text or "damaged" in text or "not working" in text:
+        intent = "Product Issue"
+        action = "Troubleshoot Product"
+
+    elif "delivery" in text or "package" in text or "order" in text:
+        intent = "Delivery Issue"
+        action = "Track Order"
+
+    else:
+        intent = "General Inquiry"
+        action = "Provide Information"
+
+    return {
+        "intent": intent,
+        "recommended_action": action,
+    }
